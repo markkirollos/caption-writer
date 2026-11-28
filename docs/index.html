@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كاتب الكابشن — Caption Writer (فصحى / مصري / خليجي)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#f4f5f7;color:#1c2333;line-height:1.7}
+.page{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+.topbar{background:linear-gradient(135deg,#3d1266,#6d28a8);color:#fff;border-radius:18px;padding:26px 30px;margin-bottom:22px}
+.topbar h1{font-size:24px}
+.topbar p{opacity:.85;font-size:14px;margin-top:4px}
+.card{background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:22px 24px;margin-bottom:18px}
+.card h2{font-size:17px;color:#3d1266;margin-bottom:14px;border-right:4px solid #e879f9;padding-right:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{font-size:13px;font-weight:600;color:#444d66;display:block;margin-bottom:4px}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid #d5d9e4;border-radius:9px;font-size:14px;font-family:inherit;background:#fff}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #e879f9;border-color:#e879f9}
+.dialects{display:flex;gap:10px;flex-wrap:wrap}
+.dialects label{flex:1;min-width:120px;text-align:center;background:#f4f5f7;border:2px solid transparent;border-radius:10px;padding:10px;cursor:pointer;font-size:15px}
+.dialects input{display:none}
+.dialects label.sel{background:#f3e8ff;border-color:#6d28a8;font-weight:700}
+.hint{font-size:12px;color:#7a8199;margin-top:3px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+button{cursor:pointer;border:none;border-radius:10px;padding:12px 26px;font-size:15px;font-weight:700;font-family:inherit}
+.primary{background:#e879f9;color:#3d1266}
+.primary:hover{background:#d946ef;color:#fff}
+.ghost{background:#eef0f5;color:#3d1266}
+.ghost:hover{background:#e0e3ec}
+.variant{background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:18px 20px;margin-bottom:14px;position:relative}
+.variant h3{font-size:14px;color:#6d28a8;margin-bottom:8px}
+.variant .txt{white-space:pre-wrap;font-size:15px}
+.copy{position:absolute;top:14px;left:14px;background:#eef0f5;color:#3d1266;padding:6px 14px;font-size:12px;border-radius:8px}
+.copy:hover{background:#e0e3ec}
+.copied{background:#d1f2df!important;color:#0d8a4f!important}
+#result{display:none}
+footer{font-size:12px;color:#7a8199;text-align:center;margin-top:26px;line-height:2}
+.err{color:#b3261e;font-size:13px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <h1>كاتب الكابشن</h1>
+    <p>كابشنات جاهزة باللهجة اللي تختارها — فصحى، عامية مصرية، أو خليجي. هوك، جسم، CTA وهاشتاجات، من 3 لـ 9 نسخ. شغال أوفلاين بالكامل.</p>
+  </div>
+
+  <div class="card">
+    <h2>١ · عن إيه البوست؟</h2>
+    <div class="grid">
+      <div style="grid-column:1/-1"><label>الموضوع / المنتج / العرض</label><input id="topic" placeholder="مثال: كورس مونتاج للمبتدئين"></div>
+      <div style="grid-column:1/-1"><label>أهم النقاط (سطر لكل نقطة، اختياري)</label><textarea id="points" placeholder="شحن يقعد 30 ساعة&#10;عزل ضوضاء&#10;ضمان سنة"></textarea>
+      <p class="hint">النقاط دي بتتحط في جسم الكابشن. لو سيبتها فاضية هنحط placeholders تغيّرها بنفسك.</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>٢ · الإعدادات</h2>
+    <div class="grid">
+      <div><label>المنصة</label><select id="platform"><option>instagram</option><option>tiktok</option><option>facebook</option><option>x</option><option>linkedin</option></select></div>
+      <div><label>الهدف</label><select id="goal">
+        <option value="awareness">توعية ومحتوى قيّم</option><option value="sales" selected>بيع وعروض</option>
+        <option value="engagement">تفاعل وكومنتات</option><option value="launch">إعلان وإطلاق</option></select></div>
+      <div><label>النيتش (للهاشتاجات)</label><select id="niche">
+        <option value="food">أكل ووصفات</option><option value="travel">سفر ورحلات</option><option value="tech" selected>تكنولوجيا</option>
+        <option value="beauty">جمال وعناية</option><option value="education">تعليم</option><option value="finance">فلوس وبيزنس</option>
+        <option value="fitness">فتنس وصحة</option><option value="comedy">كوميديا</option><option value="lifestyle">لايف ستايل</option><option value="gaming">جيمينج</option></select></div>
+      <div><label>عدد النسخ</label><select id="count"><option>3</option><option>5</option><option>7</option><option>9</option></select></div>
+    </div>
+    <p style="margin:14px 0 8px;font-size:13px;font-weight:600;color:#444d66">اللهجة</p>
+    <div class="dialects">
+      <label id="d_fusha"><input type="radio" name="dialect" value="fusha"> فصحى</label>
+      <label id="d_masri" class="sel"><input type="radio" name="dialect" value="masri" checked> عامية مصرية</label>
+      <label id="d_khaliji"><input type="radio" name="dialect" value="khaliji"> خليجي</label>
+    </div>
+    <div class="actions">
+      <button class="primary" id="go">اكتب الكابشنات</button>
+      <button class="ghost" id="sample">جرّب مثال جاهز</button>
+    </div>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div id="result">
+    <div class="card">
+      <h2>الكابشنات</h2>
+      <div class="actions" style="margin-bottom:14px">
+        <button class="primary" id="dlAll">نزّل الكل (TXT)</button>
+        <button class="ghost" id="regen">نسخ تانية</button>
+      </div>
+      <div id="variants"></div>
+    </div>
+  </div>
+
+  <footer>
+    كل النسخ قوالب محلية قابلة للتعديل من ملف caption-data.js · الأداة أوفلاين 100% — مفيش سيرفر ولا API<br>
+    <span style="direction:ltr;display:inline-block">Caption Writer · MIT License</span>
+  </footer>
+</div>
+<script src="caption-data.js"></script>
+<script src="caption-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
